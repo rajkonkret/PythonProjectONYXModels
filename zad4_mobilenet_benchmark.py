@@ -32,6 +32,7 @@ def benchmark(name, options, runs=100):
 
     for _ in range(runs):
         session.run(None, {input_name: x})
+        # print(session.run(None, {input_name: x}))
 
     elapsed = time.perf_counter() - start
 
@@ -41,6 +42,19 @@ def benchmark(name, options, runs=100):
     )
     print()
 
+    # sprawdzanie jakie klasy w odpowiedzi
+    # outputs = session.run(None, {input_name: x})
+    # logits = outputs[0][0]
+    #
+    # top5 = np.argsort(logits)[-5:][::-1]
+    #
+    # print("Kształt:", outputs[0].shape)
+    # print("Top 5 klas:")
+    #
+    # for class_id in top5:
+    #     print(
+    #         f"klasa {class_id}: "
+    #         f"logit {logits[class_id]:.4f}")
 
 benchmark(
     "CPU ONLY",
