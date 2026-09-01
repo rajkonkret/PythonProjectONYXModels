@@ -24,17 +24,17 @@ def benchmark(name, coreml_options, runs=1000):
         # print(session.run(None, {input_name: x}))
 
 
-start = time.perf_counter()
+    start = time.perf_counter()
 
-for _ in range(runs):
-    session.run(None, {input_name: x})
+    for _ in range(runs):
+        session.run(None, {input_name: x})
 
-elapsed = time.perf_counter() - start
+    elapsed = time.perf_counter() - start
 
-print(
-    f"{name:15}: {elapsed:.6f} s "
-    f"({elapsed / runs * 1000:.4f} ms/run)"
-)
+    print(
+        f"{name:15}: {elapsed:.6f} s "
+        f"({elapsed / runs * 1000:.4f} ms/run)"
+    )
 
 benchmark(
     "CPU only",
